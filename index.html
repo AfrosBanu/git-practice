@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+
+    <div class="logo-section">
+    <center><img src="logo.png" alt="Student Task Manager Logo" class="logo">
+    <h2><font color="darkblue">STUDENT TASK MANAGER</font></h2></center>
+    </div>
+
+    <nav>
+        <a href="#" class="active">Dashboard</a>
+        <a href="#">Assignments</a>
+        <a href="#">Add Assignment</a>
+        <a href="#">Delete Assignment</a>
+        <a href="#">Edit Assignment</a>
+    </nav>
+
+</div>
+
+    <div class="main-content">
+
+        <header>
+            <h1>Dashboard</h1>
+            <p>Welcome back! Here is an overview of your assignments.</p>
+        </header>
+
+        <section class="summary-cards">
+
+            <div class="card">
+                <h3>Total Assignments</h3>
+                <p class="number">8</p>
+            </div>
+
+            <div class="card">
+                <h3>Pending</h3>
+                <p class="number">3</p>
+            </div>
+
+            <div class="card">
+                <h3>Completed</h3>
+                <p class="number">5</p>
+            </div>
+
+        </section>
+
+        <section class="assignments-section">
+
+            <h2>Upcoming Assignments</h2>
+
+            <table>
+                 <tr>
+                    <th>Assignment</th>
+                    <th>Subject</th>
+                    <th>Due Date</th>
+                    <th>Status</th>
+                 </tr>
+                
+                 <tr>
+                    <td>Web Development Project</td>
+                    <td>Web Development</td>
+                    <td>05 Dec 2026</td>
+                    <td><span class="pending">Pending</span></td>
+                </tr>
+
+                <tr>
+                    <td>Database Report</td>
+                    <td>Database Systems</td>
+                    <td>08 Dec 2026</td>
+                    <td><span class="pending">Pending</span></td>
+                </tr>
+
+                <tr>
+                    <td>Software Engineering</td>
+                    <td>Software Engineering</td>
+                    <td>10 Dec 2026</td>
+                    <td><span class="completed">Completed</span></td>
+                </tr>
+
+                <tr>
+                    <td>UI Design Task</td>
+                    <td>UI/UX Design</td>
+                    <td>12 Dec 2026</td>
+                    <td><span class="pending">Pending</span></td>
+                </tr>
+            </table>
+
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
