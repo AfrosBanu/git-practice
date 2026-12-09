@@ -55,6 +55,12 @@ body {
     font-size: 15px;
 }
 
+.sidebar nav a span {
+    font-size: 18px;
+    width: 22px;
+    text-align: center;
+}
+
 .sidebar nav a:hover {
     background-color: #f5f0ff;
     color: #2563eb;
