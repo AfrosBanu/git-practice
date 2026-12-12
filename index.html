@@ -15,15 +15,15 @@
     </div>
 
     <nav>
-    <a href="#" class="active">
+    <a href="#" class="active" id="dashboardLink">
         <span>🏠</span> Dashboard
     </a>
 
-    <a href="#">
+    <a href="#" id="addAssignmentsLink">
         <span>📚</span> Assignments
     </a>
 
-    <a href="#">
+    <a href="#" id="addAssignmentLink">
         <span>➕</span> Add Assignment
     </a>
 
@@ -40,11 +40,14 @@
 
     <div class="main-content">
 
-        <header>
+        <section id="dashboardPage">
+
+         <header>
             <h1>Dashboard</h1>
             <p>Welcome back! Here is an overview of your assignments.</p>
-        </header>
-
+         </header>
+        </section>
+       
         <section class="summary-cards">
 
             <div class="card">
@@ -105,6 +108,33 @@
                 </tr>
             </table>
 
+        </section>
+
+        <section class="add-assignment-section" id="addAssignmentSection">
+
+             <h2>Add New Assignment</h2>
+
+             <form id="assignmentForm">
+
+                 <label>Assignment Title</label>
+                 <input type="text" id="title" placeholder="Enter assignment title" required>
+
+                 <label>Subject</label>
+                 <input type="text" id="subject" placeholder="Enter subject name" required>
+
+                 <label>Description</label>
+                 <textarea id="description" placeholder="Enter assignment description"></textarea>
+
+                 <label>Due Date</label>
+                 <input type="date" id="dueDate" required>
+
+                 <label>Attach PDF</label>
+                 <input type="file" id="pdfFile" accept=".pdf,application/pdf">
+
+                 <button type="submit">Save Assignment</button>
+
+             </form>
+ 
         </section>
 
     </div>

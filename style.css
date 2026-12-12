@@ -201,3 +201,53 @@ td {
         overflow-x: auto;
     }
 }
+
+/* Add Assignment Form */
+
+.add-assignment-section {
+    background-color: white;
+    padding: 25px;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    max-width: 700px;
+}
+
+.add-assignment-section h2 {
+    margin-bottom: 25px;
+    color: #222;
+}
+
+.add-assignment-section label {
+    display: block;
+    margin-bottom: 8px;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.add-assignment-section input,
+.add-assignment-section textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.add-assignment-section textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+.add-assignment-section button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none;
+}
