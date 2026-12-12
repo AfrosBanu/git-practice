@@ -14,12 +14,12 @@
     <h2><font color="darkblue">STUDENT TASK MANAGER</font></h2></center>
     </div>
 
-    <nav>
+ <nav>
     <a href="#" class="active" id="dashboardLink">
         <span>🏠</span> Dashboard
     </a>
 
-    <a href="#" id="addAssignmentsLink">
+    <a href="#" id="assignmentsLink">
         <span>📚</span> Assignments
     </a>
 
@@ -34,20 +34,20 @@
     <a href="#">
         <span>✏️</span> Edit Assignment
     </a>
-</nav>
+ </nav>
 
 </div>
 
-    <div class="main-content">
+   <div class="main-content">
 
+      <!-- Dashboard Page -->
         <section id="dashboardPage">
 
-         <header>
-            <h1>Dashboard</h1>
-            <p>Welcome back! Here is an overview of your assignments.</p>
-         </header>
-        </section>
-       
+             <header>
+                  <h1>Dashboard</h1>
+                  <p>Welcome back! Here is an overview of your assignments.</p>
+            </header>
+
         <section class="summary-cards">
 
             <div class="card">
@@ -72,14 +72,14 @@
             <h2>Upcoming Assignments</h2>
 
             <table>
-                 <tr>
+                <tr>
                     <th>Assignment</th>
                     <th>Subject</th>
                     <th>Due Date</th>
                     <th>Status</th>
-                 </tr>
-                
-                 <tr>
+                </tr>
+
+                <tr>
                     <td>Web Development Project</td>
                     <td>Web Development</td>
                     <td>05 Dec 2026</td>
@@ -110,35 +110,64 @@
 
         </section>
 
-        <section class="add-assignment-section" id="addAssignmentSection">
+    </section>
 
-             <h2>Add New Assignment</h2>
 
-             <form id="assignmentForm">
+       <!-- Assignments Page -->
+         <section id="assignmentsPage" class="hidden">
 
-                 <label>Assignment Title</label>
-                 <input type="text" id="title" placeholder="Enter assignment title" required>
+              <header>
+                 <h1>My Assignments</h1>
+                 <p>View all your assignments here.</p>
+              </header>
 
-                 <label>Subject</label>
-                 <input type="text" id="subject" placeholder="Enter subject name" required>
+            <section class="assignments-section">
 
-                 <label>Description</label>
-                 <textarea id="description" placeholder="Enter assignment description"></textarea>
+              <h2>All Assignments</h2>
+          
+              <p>Your saved assignments will appear here.</p>
 
-                 <label>Due Date</label>
-                 <input type="date" id="dueDate" required>
+             </section>
 
-                 <label>Attach PDF</label>
-                 <input type="file" id="pdfFile" accept=".pdf,application/pdf">
-
-                 <button type="submit">Save Assignment</button>
-
-             </form>
- 
         </section>
 
-    </div>
 
-    <script src="script.js"></script>
+      <!-- Add Assignment Page -->
+        <section class="add-assignment-section hidden" id="addAssignmentSection">
+
+           <h2>Add New Assignment</h2>
+
+           <form id="assignmentForm">
+
+              <label>Assignment Title</label>
+              <input type="text" id="title" 
+                  placeholder="Enter assignment title" required>
+
+              <label>Subject</label>
+              <input type="text" id="subject"
+                   placeholder="Enter subject name" required>
+
+              <label>Description</label>
+              <textarea id="description"
+                      placeholder="Enter assignment description"></textarea>
+
+              <label>Due Date</label>
+              <input type="date" id="dueDate" required>
+
+              <label>Attach PDF</label>
+              <input type="file" id="pdfFile"
+                   accept=".pdf,application/pdf">
+
+             <button type="submit">Save Assignment</button>
+
+            </form>
+
+        </section>
+
+   </div>
+    
+   <script src="script.js"></script>
+
 </body>
+
 </html>
