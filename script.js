@@ -39,3 +39,15 @@ addAssignmentLink.addEventListener("click", function(event) {
     showPage(addAssignmentSection);
     addAssignmentLink.classList.add("active");
 });
+
+const assignmentForm = document.getElementById("assignmentForm");
+
+assignmentForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    alert("Your assignment added successfully!");
+
+    assignmentForm.reset();
+
+});
