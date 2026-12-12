@@ -43,11 +43,31 @@ addAssignmentLink.addEventListener("click", function(event) {
 const assignmentForm = document.getElementById("assignmentForm");
 
 assignmentForm.addEventListener("submit", function(event) {
-
     event.preventDefault();
+
+    const title = document.getElementById("title").value;
+    const subject = document.getElementById("subject").value;
+    const description = document.getElementById("description").value;
+    const dueDate = document.getElementById("dueDate").value;
+    const pdfFile = document.getElementById("pdfFile").files[0];
+
+    const assignment = {
+        id: Date.now(),
+        title: title,
+        subject: subject,
+        description: description,
+        dueDate: dueDate,
+        pdfName: pdfFile ? pdfFile.name : "",
+        status: "Pending"
+    };
+
+    let assignments = JSON.parse(localStorage.getItem("assignments")) || [];
+
+    assignments.push(assignment);
+
+    localStorage.setItem("assignments", JSON.stringify(assignments));
 
     alert("Your assignment added successfully!");
 
     assignmentForm.reset();
-
 });
