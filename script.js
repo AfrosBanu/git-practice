@@ -238,3 +238,11 @@ assignmentForm.addEventListener("submit", function(event) {
     showPage(assignmentsPage);
     assignmentsLink.classList.add("active");
 });
+
+const assignmentMenu = document.getElementById("assignmentMenu");
+
+assignmentsLink.addEventListener("click", function(event) {
+    event.preventDefault();
+
+    assignmentMenu.classList.toggle("show");
+});

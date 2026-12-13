@@ -298,3 +298,26 @@ td {
 .assignment-card button:hover {
     opacity: 0.85;
 }
+
+.dropdown-menu {
+    display: none;
+    padding-left: 20px;
+}
+
+.dropdown-menu a {
+    font-size: 14px;
+    padding: 10px 15px;
+}
+
+.dropdown-menu a:hover {
+    background-color: #d5e6f5;
+}
+
+.dropdown-menu.show {
+    display: block;
+}
+
+.arrow {
+    float: right;
+    font-size: 10px;
+}
