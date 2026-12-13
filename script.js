@@ -31,6 +31,8 @@ assignmentsLink.addEventListener("click", function(event) {
 
     showPage(assignmentsPage);
     assignmentsLink.classList.add("active");
+
+    displayAssignments();
 });
 
 addAssignmentLink.addEventListener("click", function(event) {
@@ -39,6 +41,42 @@ addAssignmentLink.addEventListener("click", function(event) {
     showPage(addAssignmentSection);
     addAssignmentLink.classList.add("active");
 });
+
+function displayAssignments() {
+
+    const assignmentsList = document.getElementById("assignmentsList");
+
+    let assignments = JSON.parse(localStorage.getItem("assignments")) || [];
+
+    assignmentsList.innerHTML = "";
+
+    if (assignments.length === 0) {
+        assignmentsList.innerHTML = "<p>No assignments added yet.</p>";
+        return;
+    }
+
+    assignments.forEach(function(assignment) {
+
+        assignmentsList.innerHTML += `
+            <div class="assignment-card">
+
+                <h3>${assignment.title}</h3>
+
+                <p><strong>Subject:</strong> ${assignment.subject}</p>
+
+                <p><strong>Description:</strong> ${assignment.description}</p>
+
+                <p><strong>Due Date:</strong> ${assignment.dueDate}</p>
+
+                <p><strong>Status:</strong> ${assignment.status}</p>
+
+                <p><strong>PDF:</strong> ${assignment.pdfName || "No PDF attached"}</p>
+
+            </div>
+        `;
+
+    });
+}
 
 const assignmentForm = document.getElementById("assignmentForm");
 
