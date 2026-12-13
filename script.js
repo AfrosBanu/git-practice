@@ -10,16 +10,22 @@ const addAssignmentSection = document.getElementById("addAssignmentSection");
 
 function showPage(page) {
 
-    dashboardPage.classList.add("hidden");
-    assignmentsPage.classList.add("hidden");
-    addAssignmentSection.classList.add("hidden");
+dashboardPage.classList.add("hidden");
+myAssignmentsPage.classList.add("hidden");
+allAssignmentsPage.classList.add("hidden");
+addAssignmentSection.classList.add("hidden");
 
-    dashboardLink.classList.remove("active");
-    assignmentsLink.classList.remove("active");
-    addAssignmentLink.classList.remove("active");
+dashboardLink.classList.remove("active");
+assignmentsLink.classList.remove("active");
+addAssignmentLink.classList.remove("active");
 
-    page.classList.remove("hidden");
+myAssignmentsLink.classList.remove("active");
+allAssignmentsLink.classList.remove("active");
+
+page.classList.remove("hidden");
 }
+
+//Dashboard Navigation
 
 dashboardLink.addEventListener("click", function(event) {
     event.preventDefault();
@@ -30,13 +36,34 @@ dashboardLink.addEventListener("click", function(event) {
     displayDashboard();
 });
 
-assignmentsLink.addEventListener("click", function(event) {
+//Assignments Dropdown
+
+assignmentsLink.addEventListener("click",function(event) {
     event.preventDefault();
 
-    showPage(assignmentsPage);
-    assignmentsLink.classList.add("active");
+    assignmentMenu.classList.toggle("show");
+});
 
-    displayAssignments();
+//My Assignments Navigation
+
+myAssignmentsLink.addEventListener("click", function(event) {
+    event.preventDefault();
+
+    showPage(myAssignmentsPage);
+    myAssignmentsLink.classList.add("active");
+
+    displaymyAssignments();
+});
+
+//All Assignments Navigation
+
+allAssignmentsLink.addEventListener("click",function(event) {
+    event.preventDefault();
+
+    showPage(allAssignmentsPage);
+    allAssignmentsLink.classList.add("active");
+
+    displayallAssignments();
 });
 
 addAssignmentLink.addEventListener("click", function(event) {
@@ -87,6 +114,39 @@ function displayAssignments() {
         `;
 
     });
+}
+
+function displayAllAssignments() {
+    let assignments = JSON.parse(localStorage.getItem("assignments")) || [];
+
+    const allAssignmentsList = document.getElementById("allAssignmentsList");
+
+    allAssignmentsList.innerHTML = "";
+
+if (assignments.length === 0) {
+
+    allAssignmentsList.innerHTML = `
+        <tr>
+            <td colspan="4">No assignments added yet.</td>
+        </tr>
+    `;
+
+    return;
+}
+
+assignments.forEach(function(assignment) {
+
+    allAssignmentsList.innerHTML += `
+        <tr>
+            <td>${assignment.title}</td>
+            <td>${assignment.subject}</td>
+            <td>${assignment.dueDate}</td>
+            <td>${assignment.status}</td>
+        </tr>
+    `;
+
+});
+
 }
 
 function editAssignment(id) {

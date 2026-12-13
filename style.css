@@ -303,6 +303,17 @@ td {
     width: 100%;
 }
 
+#assignmentsLink {
+    display: flex;
+    align-items: center;
+}
+
+#assignmentsLink.arrow {
+    margin-left: auto;
+    font-size: 11px;
+    transition: transform 0.3s;
+}
+
 .dropdown-menu {
     display: none;
     padding-left: 25px;
@@ -326,8 +337,3 @@ td {
     background-color: #d5e6f5;
 }
 
-.arrow {
-    float: right;
-    font-size: 11px;
-    margin-left: auto;
-}

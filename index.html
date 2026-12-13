@@ -26,8 +26,12 @@
         </a>
 
          <div class="dropdown-menu" id="assignmentMenu">
-             <a href="#" id="myAssignmentsLink">My Assignments</a>
-             <a href="#" id="allAssignmentsLink">All Assignments</a>
+            <a href="#" id="myAssignmentsLink">
+                  <span>📝</span> My assignments
+            </a>
+            <a href="#" id="allAssignmentsLink">
+                 <span>📑</span> All Assignments
+            </a>
          </div>
      </div>
 
@@ -88,7 +92,7 @@
      </section>
 
        <!-- Assignments Page -->
-         <section id="assignmentsPage" class="hidden">
+         <section id="myAssignmentsPage" class="hidden">
 
               <header>
                  <h1>My Assignments</h1>
@@ -105,6 +109,29 @@
 
         </section>
 
+      <!-- All Assignments Page -->
+     <section id="allAssignmentsPage" class="hidden">
+         <header>
+             <h1>All Assignments</h1>
+             <p>View all saved assignments here.</p>
+         </header>
+
+       <section class="assignments-section">
+
+         <table>
+             <tr>
+                 <th>Assignment</th>
+                 <th>Subject</th>
+                  <th>Due Date</th>
+                 <th>Status</th>
+             </tr>
+
+            <tbody id="allAssignmentsList"></tbody>
+
+         </table>
+
+       </section>
+     </section>
 
       <!-- Add Assignment Page -->
         <section class="add-assignment-section hidden" id="addAssignmentSection">
