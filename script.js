@@ -72,10 +72,33 @@ function displayAssignments() {
 
                 <p><strong>PDF:</strong> ${assignment.pdfName || "No PDF attached"}</p>
 
+                <button onclick="deleteAssignment(${assignment.id})">
+                   Delete
+                </button>
             </div>
         `;
 
     });
+}
+
+function deleteAssignment(id) {
+
+    let assignments = JSON.parse(localStorage.getItem("assignments")) || [];
+
+    let confirmDelete = confirm("Are you sure you want to delete this assignment?");
+
+    if (confirmDelete) {
+
+        assignments = assignments.filter(function(assignment) {
+            return assignment.id !== id;
+        });
+
+        localStorage.setItem("assignments", JSON.stringify(assignments));
+
+        displayAssignments();
+
+        alert("Assignment deleted successfully!");
+    }
 }
 
 const assignmentForm = document.getElementById("assignmentForm");
