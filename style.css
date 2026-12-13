@@ -299,25 +299,35 @@ td {
     opacity: 0.85;
 }
 
+.dropdown {
+    width: 100%;
+}
+
 .dropdown-menu {
     display: none;
-    padding-left: 20px;
-}
-
-.dropdown-menu a {
-    font-size: 14px;
-    padding: 10px 15px;
-}
-
-.dropdown-menu a:hover {
-    background-color: #d5e6f5;
+    padding-left: 25px;
+    margin-top: 5px;
 }
 
 .dropdown-menu.show {
     display: block;
 }
 
+.dropdown-menu a {
+    display: block;
+    padding: 10px 15px;
+    font-size: 14px;
+    color: #333;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.dropdown-menu a:hover {
+    background-color: #d5e6f5;
+}
+
 .arrow {
     float: right;
-    font-size: 10px;
+    font-size: 11px;
+    margin-left: auto;
 }
