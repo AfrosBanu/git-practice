@@ -1,3 +1,5 @@
+let editingId = null;
+
 const dashboardLink = document.getElementById("dashboardLink");
 const assignmentsLink = document.getElementById("assignmentsLink");
 const addAssignmentLink = document.getElementById("addAssignmentLink");
@@ -74,6 +76,10 @@ function displayAssignments() {
 
                 <p><strong>PDF:</strong> ${assignment.pdfName || "No PDF attached"}</p>
 
+                 <button onclick="editAssignment(${assignment.id})">
+                   Edit
+                </button>
+                
                 <button onclick="deleteAssignment(${assignment.id})">
                    Delete
                 </button>
@@ -81,6 +87,24 @@ function displayAssignments() {
         `;
 
     });
+}
+
+function editAssignment(id) {
+    let assignments = JSON.parse(localStorage.getItem("assignments")) || [];
+
+    let assignment = assignments.find(function(item) {
+        return item.id === id;
+    });
+
+    editingId = id;
+
+    document.getElementById("title").value = assignment.title;
+    document.getElementById("subject").value = assignment.subject;
+    document.getElementById("description").value = assignment.description;
+    document.getElementById("dueDate").value = assignment.dueDate;
+
+    showPage(addAssignmentSection);
+    addAssignmentLink.classList.add("active");
 }
 
 function deleteAssignment(id) {
@@ -164,25 +188,53 @@ assignmentForm.addEventListener("submit", function(event) {
     const dueDate = document.getElementById("dueDate").value;
     const pdfFile = document.getElementById("pdfFile").files[0];
 
-    const assignment = {
-        id: Date.now(),
-        title: title,
-        subject: subject,
-        description: description,
-        dueDate: dueDate,
-        pdfName: pdfFile ? pdfFile.name : "",
-        status: "Pending"
-    };
-
     let assignments = JSON.parse(localStorage.getItem("assignments")) || [];
 
-    assignments.push(assignment);
+    if (editingId !== null) {
+
+        assignments = assignments.map(function(assignment) {
+            if (assignment.id === editingId) {
+                return {
+                    ...assignment,
+                    title: title,
+                    subject: subject,
+                    description: description,
+                    dueDate: dueDate,
+                    pdfName: pdfFile ? pdfFile.name : assignment.pdfName
+                };
+            }
+
+            return assignment;
+        });
+
+        alert("Assignment updated successfully!");
+
+        editingId = null;
+
+    } else {
+
+        const assignment = {
+            id: Date.now(),
+            title: title,
+            subject: subject,
+            description: description,
+            dueDate: dueDate,
+            pdfName: pdfFile ? pdfFile.name : "",
+            status: "Pending"
+        };
+
+        assignments.push(assignment);
+
+        alert("Your assignment added successfully!");
+    }
 
     localStorage.setItem("assignments", JSON.stringify(assignments));
 
     displayDashboard();
-
-    alert("Your assignment added successfully!");
+    displayAssignments();
 
     assignmentForm.reset();
+
+    showPage(assignmentsPage);
+    assignmentsLink.classList.add("active");
 });
