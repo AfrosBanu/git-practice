@@ -24,6 +24,8 @@ dashboardLink.addEventListener("click", function(event) {
 
     showPage(dashboardPage);
     dashboardLink.classList.add("active");
+
+    displayDashboard();
 });
 
 assignmentsLink.addEventListener("click", function(event) {
@@ -97,9 +99,59 @@ function deleteAssignment(id) {
 
         displayAssignments();
 
+        displayDashboard();
+
         alert("Assignment deleted successfully!");
     }
 }
+
+function displayDashboard() {
+
+    let assignments = JSON.parse(localStorage.getItem("assignments")) || [];
+
+    let total = assignments.length;
+
+    let pending = assignments.filter(function(assignment) {
+        return assignment.status === "Pending";
+    }).length;
+
+    let completed = assignments.filter(function(assignment) {
+        return assignment.status === "Completed";
+    }).length;
+
+    document.getElementById("totalAssignments").textContent = total;
+
+    document.getElementById("pendingAssignments").textContent = pending;
+
+    document.getElementById("completedAssignments").textContent = completed;
+
+    const dashboardAssignments = document.getElementById("dashboardAssignments");
+
+    dashboardAssignments.innerHTML = "";
+
+    if (assignments.length === 0) {
+        dashboardAssignments.innerHTML = `
+            <tr>
+                <td colspan="4">No assignments added yet.</td>
+            </tr>
+        `;
+        return;
+    }
+
+    assignments.forEach(function(assignment) {
+
+        dashboardAssignments.innerHTML += `
+            <tr>
+                <td>${assignment.title}</td>
+                <td>${assignment.subject}</td>
+                <td>${assignment.dueDate}</td>
+                <td>${assignment.status}</td>
+            </tr>
+        `;
+
+    });
+}
+
 
 const assignmentForm = document.getElementById("assignmentForm");
 
@@ -127,6 +179,8 @@ assignmentForm.addEventListener("submit", function(event) {
     assignments.push(assignment);
 
     localStorage.setItem("assignments", JSON.stringify(assignments));
+
+    displayDashboard();
 
     alert("Your assignment added successfully!");
 

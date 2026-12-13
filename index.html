@@ -32,79 +32,53 @@
 </div>
 
    <div class="main-content">
-
+        
       <!-- Dashboard Page -->
-        <section id="dashboardPage">
+      <section id="dashboardPage">
 
-             <header>
-                  <h1>Dashboard</h1>
-                  <p>Welcome back! Here is an overview of your assignments.</p>
-            </header>
+         <header>
+             <h1>Dashboard</h1>
+             <p>Welcome back! Here is an overview of your assignments.</p>
+         </header>
 
-        <section class="summary-cards">
+         <section class="summary-cards">
 
-            <div class="card">
-                <h3>Total Assignments</h3>
-                <p class="number">8</p>
-            </div>
+             <div class="card">
+                 <h3>Total Assignments</h3>
+                 <p class="number" id="totalAssignments">0</p>
+             </div>
 
-            <div class="card">
-                <h3>Pending</h3>
-                <p class="number">3</p>
-            </div>
+             <div class="card">
+                 <h3>Pending</h3>
+                 <p class="number" id="pendingAssignments">0</p>
+             </div>
 
-            <div class="card">
-                <h3>Completed</h3>
-                <p class="number">5</p>
-            </div>
+             <div class="card">
+                 <h3>Completed</h3>
+                 <p class="number" id="completedAssignments">0</p>
+             </div>
 
-        </section>
+         </section>
 
         <section class="assignments-section">
 
-            <h2>Upcoming Assignments</h2>
+             <h2>Upcoming Assignments</h2>
 
             <table>
-                <tr>
-                    <th>Assignment</th>
-                    <th>Subject</th>
-                    <th>Due Date</th>
-                    <th>Status</th>
-                </tr>
+                 <tr>
+                     <th>Assignment</th>
+                     <th>Subject</th>
+                     <th>Due Date</th>
+                     <th>Status</th>
+                 </tr>
 
-                <tr>
-                    <td>Web Development Project</td>
-                    <td>Web Development</td>
-                    <td>05 Dec 2026</td>
-                    <td><span class="pending">Pending</span></td>
-                </tr>
+                <tbody id="dashboardAssignments"></tbody>
 
-                <tr>
-                    <td>Database Report</td>
-                    <td>Database Systems</td>
-                    <td>08 Dec 2026</td>
-                    <td><span class="pending">Pending</span></td>
-                </tr>
-
-                <tr>
-                    <td>Software Engineering</td>
-                    <td>Software Engineering</td>
-                    <td>10 Dec 2026</td>
-                    <td><span class="completed">Completed</span></td>
-                </tr>
-
-                <tr>
-                    <td>UI Design Task</td>
-                    <td>UI/UX Design</td>
-                    <td>12 Dec 2026</td>
-                    <td><span class="pending">Pending</span></td>
-                </tr>
             </table>
 
         </section>
 
-    </section>
-
+     </section>
 
        <!-- Assignments Page -->
          <section id="assignmentsPage" class="hidden">
