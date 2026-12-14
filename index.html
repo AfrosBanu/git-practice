@@ -35,61 +35,173 @@
          </div>
      </div>
 
-    <a href="#" id="addAssignmentLink">
-         <span>➕</span> Add Assignment
-    </a>
+            <a href="#" id="addAssignmentLink">
+                  <span>➕</span> Add Assignment
+            </a>
+             
+            <hr class="sidebar-divider">
+
+            <a href="#" id="notificationsLink">
+                 <span>🔔</span> Notifications
+            </a>
+
+            <a href="#" id="settingsLink">
+                 <span>⚙️</span> Settings
+            </a>
+
+            <a href="#" id="aboutLink">
+                 <span>ℹ️</span> About
+            </a>
     </nav>
 
 </div>
 
    <div class="main-content">
         
-      <!-- Dashboard Page -->
-      <section id="dashboardPage">
+     <!-- Dashboard Page -->
+<section id="dashboardPage">
 
-         <header>
-             <h1>Dashboard</h1>
-             <p>Welcome back! Here is an overview of your assignments.</p>
-         </header>
+    <!-- Dashboard Header -->
+    <div class="dashboard-header">
 
-         <section class="summary-cards">
+        <div>
+            <h1>Dashboard</h1>
+            <p>Welcome back! Here is an overview of your assignments.</p>
+        </div>
 
-             <div class="card">
-                 <h3>Total Assignments</h3>
-                 <p class="number" id="totalAssignments">0</p>
-             </div>
+        <div class="header-right">
 
-             <div class="card">
-                 <h3>Pending</h3>
-                 <p class="number" id="pendingAssignments">0</p>
-             </div>
+            <button class="notification-btn" type="button" id="notification-btn">
+                🔔
+                <span class="notification-count" id="notification-count">0</span>
+            </button>
 
-             <div class="card">
-                 <h3>Completed</h3>
-                 <p class="number" id="completedAssignments">0</p>
-             </div>
+            <div class="notification-dropdown" id="notification-dropdown">
+                
+            <div class="notification-header">
+                <h3>Notifications</h3>
+            </div>
 
-         </section>
+            <div class="notification-list" id="notification-list">
+                <p>No notification available.</p>
+            </div>
 
-        <section class="assignments-section">
+        </div>
 
-             <h2>Upcoming Assignments</h2>
+    </div>
 
-            <table>
-                 <tr>
-                     <th>Assignment</th>
-                     <th>Subject</th>
-                     <th>Due Date</th>
-                     <th>Status</th>
-                 </tr>
 
-                <tbody id="dashboardAssignments"></tbody>
+    <!-- Summary Cards -->
+    <section class="summary-cards">
 
-            </table>
+        <div class="card">
+            <div class="card-icon">📘</div>
+            <div>
+                <h3>Total Assignments</h3>
+                <p class="number" id="totalAssignments">0</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">⏳</div>
+            <div>
+                <h3>Pending</h3>
+                <p class="number" id="pendingAssignments">0</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">✅</div>
+            <div>
+                <h3>Completed</h3>
+                <p class="number" id="completedAssignments">0</p>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- Upcoming Assignments -->
+    <section class="assignments-section dashboard-upcoming">
+
+        <div class="section-heading">
+            <h2>📅 Upcoming Assignments</h2>
+            <button type="button" class="view-all-btn"
+                id="dashboardViewAll">
+                View All →
+            </button>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Assignment</th>
+                    <th>Subject</th>
+                    <th>Due Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="dashboardAssignments"></tbody>
+
+        </table>
+
+    </section>
+
+
+    <!-- Dashboard Bottom Section -->
+    <div class="dashboard-bottom">
+
+        <!-- Due Date Reminders -->
+        <section class="dashboard-box">
+
+            <h2>🔔 Due Date Reminders</h2>
+
+            <div id="dueDateReminders">
+
+                <p>No reminders available.</p>
+
+            </div>
 
         </section>
 
-     </section>
+
+        <!-- Assignment Statistics -->
+        <section class="dashboard-box">
+
+            <h2>📊 Assignment Statistics</h2>
+
+            <div class="statistics-content">
+
+                <div class="progress-circle" id="progressCircle">
+                    <span id="completionPercentage">0%</span>
+                </div>
+
+                <div class="statistics-details">
+
+                    <p>
+                        🟢 Completed:
+                        <strong id="statisticsCompleted">0</strong>
+                    </p>
+
+                    <p>
+                        🟠 Pending:
+                        <strong id="statisticsPending">0</strong>
+                    </p>
+
+                </div>
+
+            </div>
+
+            <p class="progress-message">
+                Keep going! You are doing great.
+            </p>
+
+        </section>
+
+    </div>
+
+</section>
 
        <!-- Assignments Page -->
          <section id="myAssignmentsPage" class="hidden">

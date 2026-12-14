@@ -306,3 +306,28 @@ assignmentForm.addEventListener("submit", function(event) {
     myAssignmentsLink.classList.add("active");
 });
 
+// Notification Bell
+
+const notificationBtn = document.getElementById("notificationBtn");
+
+const notificationDropdown = document.getElementById("notificationDropdown");
+
+notificationBtn.addEventListener("click", function(event) {
+
+    event.stopPropagation();
+
+    notificationDropdown.classList.toggle("show");
+
+});
+
+// Close Notification Dropdown
+
+document.addEventListener("click", function(event) {
+
+    if (!event.target.closest(".notification-container")) {
+
+        notificationDropdown.classList.remove("show");
+
+    }
+
+});
