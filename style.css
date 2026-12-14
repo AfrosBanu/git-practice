@@ -308,7 +308,7 @@ td {
     align-items: center;
 }
 
-#assignmentsLink.arrow {
+#assignmentsLink .arrow {
     margin-left: auto;
     font-size: 11px;
     transition: transform 0.3s;

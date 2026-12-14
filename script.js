@@ -4,25 +4,31 @@ const dashboardLink = document.getElementById("dashboardLink");
 const assignmentsLink = document.getElementById("assignmentsLink");
 const addAssignmentLink = document.getElementById("addAssignmentLink");
 
+const myAssignmentsLink = document.getElementById("myAssignmentsLink");
+const allAssignmentsLink = document.getElementById("allAssignmentsLink");
+
 const dashboardPage = document.getElementById("dashboardPage");
-const assignmentsPage = document.getElementById("assignmentsPage");
+const myAssignmentsPage = document.getElementById("myAssignmentsPage");
+const allAssignmentsPage = document.getElementById("allAssignmentsPage");
 const addAssignmentSection = document.getElementById("addAssignmentSection");
+
+const assignmentMenu = document.getElementById("assignmentMenu");
 
 function showPage(page) {
 
-dashboardPage.classList.add("hidden");
-myAssignmentsPage.classList.add("hidden");
-allAssignmentsPage.classList.add("hidden");
-addAssignmentSection.classList.add("hidden");
+    dashboardPage.classList.add("hidden");
+    myAssignmentsPage.classList.add("hidden");
+    allAssignmentsPage.classList.add("hidden");
+    addAssignmentSection.classList.add("hidden");
 
-dashboardLink.classList.remove("active");
-assignmentsLink.classList.remove("active");
-addAssignmentLink.classList.remove("active");
+    dashboardLink.classList.remove("active");
+    assignmentsLink.classList.remove("active");
+    addAssignmentLink.classList.remove("active");
 
-myAssignmentsLink.classList.remove("active");
-allAssignmentsLink.classList.remove("active");
+    myAssignmentsLink.classList.remove("active");
+    allAssignmentsLink.classList.remove("active");
 
-page.classList.remove("hidden");
+    page.classList.remove("hidden");
 }
 
 //Dashboard Navigation
@@ -52,7 +58,7 @@ myAssignmentsLink.addEventListener("click", function(event) {
     showPage(myAssignmentsPage);
     myAssignmentsLink.classList.add("active");
 
-    displaymyAssignments();
+    displayAssignments();
 });
 
 //All Assignments Navigation
@@ -63,7 +69,7 @@ allAssignmentsLink.addEventListener("click",function(event) {
     showPage(allAssignmentsPage);
     allAssignmentsLink.classList.add("active");
 
-    displayallAssignments();
+    displayAllAssignments();
 });
 
 addAssignmentLink.addEventListener("click", function(event) {
@@ -182,7 +188,7 @@ function deleteAssignment(id) {
         localStorage.setItem("assignments", JSON.stringify(assignments));
 
         displayAssignments();
-
+        displayAllAssignments();
         displayDashboard();
 
         alert("Assignment deleted successfully!");
@@ -292,17 +298,11 @@ assignmentForm.addEventListener("submit", function(event) {
 
     displayDashboard();
     displayAssignments();
+    displayAllAssignments();
 
     assignmentForm.reset();
 
-    showPage(assignmentsPage);
-    assignmentsLink.classList.add("active");
+    showPage(myAssignmentsPage);
+    myAssignmentsLink.classList.add("active");
 });
 
-const assignmentMenu = document.getElementById("assignmentMenu");
-
-assignmentsLink.addEventListener("click", function(event) {
-    event.preventDefault();
-
-    assignmentMenu.classList.toggle("show");
-});
