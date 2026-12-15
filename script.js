@@ -79,61 +79,133 @@ addAssignmentLink.addEventListener("click", function(event) {
     addAssignmentLink.classList.add("active");
 });
 
+// Dashboard View All Button
+
+const dashboardViewAll = document.getElementById("dashboardViewAll");
+
+dashboardViewAll.addEventListener("click", function() {
+
+    showPage(allAssignmentsPage);
+
+    allAssignmentsLink.classList.add("active");
+
+    displayAllAssignments();
+
+});
+
 function displayAssignments() {
 
     const assignmentsList = document.getElementById("assignmentsList");
 
+let assignments = JSON.parse(localStorage.getItem("assignments")) || [];
+
+assignmentsList.innerHTML = "";
+
+if (assignments.length === 0) {
+    assignmentsList.innerHTML = "<p>No assignments added yet.</p>";
+    return;
+}
+
+assignments.forEach(function(assignment) {
+
+    assignmentsList.innerHTML += `
+        <div class="assignment-card">
+
+            <h3>${assignment.title}</h3>
+
+            <p><strong>Subject:</strong> ${assignment.subject}</p>
+
+            <p><strong>Description:</strong> ${assignment.description}</p>
+
+            <p><strong>Due Date:</strong> ${assignment.dueDate}</p>
+
+            <p><strong>Status:</strong>
+                <span class="${assignment.status === 'Completed' ? 'status-completed' : 'status-pending'}">
+                    ${assignment.status}
+                </span>
+            </p>
+
+            <p><strong>PDF:</strong> ${assignment.pdfName || "No PDF attached"}</p>
+
+            ${assignment.status !== 'Completed' ? `
+                <button onclick="markAsCompleted(${assignment.id})">
+                    Mark as Completed
+                </button>
+            ` : `
+                <button onclick="markAsPending(${assignment.id})">
+                  Mark as Pending
+                </button>
+            `}
+
+            <button onclick="editAssignment(${assignment.id})">
+                Edit
+            </button>
+
+            <button onclick="deleteAssignment(${assignment.id})">
+                Delete
+            </button>
+
+        </div>
+    `;
+
+});
+
+}
+
+function markAsCompleted(id) {
     let assignments = JSON.parse(localStorage.getItem("assignments")) || [];
 
-    assignmentsList.innerHTML = "";
+assignments = assignments.map(function(assignment) {
 
-    if (assignments.length === 0) {
-        assignmentsList.innerHTML = "<p>No assignments added yet.</p>";
-        return;
+    if (assignment.id === id) {
+        assignment.status = "Completed";
     }
 
-    assignments.forEach(function(assignment) {
+    return assignment;
 
-        assignmentsList.innerHTML += `
-            <div class="assignment-card">
+});
 
-                <h3>${assignment.title}</h3>
+localStorage.setItem("assignments", JSON.stringify(assignments));
 
-                <p><strong>Subject:</strong> ${assignment.subject}</p>
+displayAssignments();
+displayAllAssignments();
+displayDashboard();
 
-                <p><strong>Description:</strong> ${assignment.description}</p>
+}
 
-                <p><strong>Due Date:</strong> ${assignment.dueDate}</p>
+function markAsPending(id) {
 
-                <p><strong>Status:</strong> ${assignment.status}</p>
+    let assignments = JSON.parse(localStorage.getItem("assignments")) || [];
 
-                <p><strong>PDF:</strong> ${assignment.pdfName || "No PDF attached"}</p>
+    assignments = assignments.map(function(assignment) {
 
-                 <button onclick="editAssignment(${assignment.id})">
-                   Edit
-                </button>
-                
-                <button onclick="deleteAssignment(${assignment.id})">
-                   Delete
-                </button>
-            </div>
-        `;
+        if (assignment.id === id) {
+            assignment.status = "Pending";
+        }
+
+        return assignment;
 
     });
+
+    localStorage.setItem("assignments", JSON.stringify(assignments));
+
+    displayAssignments();
+    displayAllAssignments();
+    displayDashboard();
 }
 
 function displayAllAssignments() {
     let assignments = JSON.parse(localStorage.getItem("assignments")) || [];
 
-    const allAssignmentsList = document.getElementById("allAssignmentsList");
+const allAssignmentsList = document.getElementById("allAssignmentsList");
 
-    allAssignmentsList.innerHTML = "";
+allAssignmentsList.innerHTML = "";
 
 if (assignments.length === 0) {
 
     allAssignmentsList.innerHTML = `
         <tr>
-            <td colspan="4">No assignments added yet.</td>
+            <td colspan="5">No assignments added yet.</td>
         </tr>
     `;
 
@@ -147,7 +219,24 @@ assignments.forEach(function(assignment) {
             <td>${assignment.title}</td>
             <td>${assignment.subject}</td>
             <td>${assignment.dueDate}</td>
-            <td>${assignment.status}</td>
+
+            <td>
+                <span class="${assignment.status === 'Completed' ? 'status-completed' : 'status-pending'}">
+                    ${assignment.status}
+                </span>
+            </td>
+
+            <td>
+                ${assignment.status !== 'Completed' ? `
+                  <button onclick="markAsCompleted(${assignment.id})">
+                     Mark as Completed
+                   </button>
+                ` : `
+                  <button onclick="markAsPending(${assignment.id})">
+                     Mark as Pending
+                 </button>
+                `}
+            </td>
         </tr>
     `;
 
@@ -199,6 +288,9 @@ function displayDashboard() {
 
     let assignments = JSON.parse(localStorage.getItem("assignments")) || [];
 
+    displayDueDateReminders();
+    displayAssignmentStatistics();
+
     let total = assignments.length;
 
     let pending = assignments.filter(function(assignment) {
@@ -242,6 +334,85 @@ function displayDashboard() {
     });
 }
 
+// Due Date Reminders
+
+function displayDueDateReminders() {
+
+    let assignments = JSON.parse(localStorage.getItem("assignments")) || [];
+
+    const reminders = document.getElementById("dueDateReminders");
+
+    let today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    let upcomingReminders = [];
+
+    assignments.forEach(function(assignment) {
+
+        if (assignment.status === "Completed") {
+            return;
+        }
+
+        let dueDate = new Date(assignment.dueDate + "T00:00:00");
+
+        let difference = Math.round(
+            (dueDate - today) / (1000 * 60 * 60 * 24)
+        );
+
+        if (difference < 0) {
+            upcomingReminders.push(
+                `<p>🔴 ${assignment.title} - Overdue</p>`
+            );
+        }
+
+        else if (difference === 0) {
+            upcomingReminders.push(
+                `<p>🟠 ${assignment.title} - Due Today</p>`
+            );
+        }
+
+        else if (difference <= 7) {
+            upcomingReminders.push(
+                `<p>🔵 ${assignment.title} - Due in ${difference} days</p>`
+            );
+        }
+
+    });
+
+    if (upcomingReminders.length === 0) {
+        reminders.innerHTML = "<p>No reminders available.</p>";
+    } else {
+        reminders.innerHTML = upcomingReminders.join("");
+    }
+}
+
+// Assignment Statistics
+
+function displayAssignmentStatistics() {
+
+    let assignments = JSON.parse(localStorage.getItem("assignments")) || [];
+
+    let total = assignments.length;
+
+    let completed = assignments.filter(function(assignment) {
+        return assignment.status === "Completed";
+    }).length;
+
+    let pending = assignments.filter(function(assignment) {
+        return assignment.status === "Pending";
+    }).length;
+
+    let percentage = total === 0 ? 0 : Math.round((completed / total) * 100);
+
+    document.getElementById("statisticsCompleted").textContent = completed;
+
+    document.getElementById("statisticsPending").textContent = pending;
+
+    document.getElementById("completionPercentage").textContent = percentage + "%";
+
+    document.getElementById("progressCircle").style.background =
+        `conic-gradient(#4CAF50 ${percentage}%, #e5e7eb ${percentage}%)`;
+}
 
 const assignmentForm = document.getElementById("assignmentForm");
 
@@ -318,7 +489,7 @@ notificationBtn.addEventListener("click", function(event) {
 
     notificationDropdown.classList.toggle("show");
 
-    displayNotification();
+    displayNotifications();
 });
 
 // Close Notification Dropdown
@@ -385,3 +556,131 @@ function displayNotifications() {
         `;
     });
 }
+
+// Search Assignments
+
+const searchAssignments = document.getElementById("searchAssignments");
+
+searchAssignments.addEventListener("input", function() {
+
+    let searchValue = searchAssignments.value.toLowerCase();
+
+    let assignments = JSON.parse(localStorage.getItem("assignments")) || [];
+
+    let filteredAssignments = assignments.filter(function(assignment) {
+
+        return assignment.title.toLowerCase().includes(searchValue) ||
+               assignment.subject.toLowerCase().includes(searchValue);
+
+    });
+
+    displayFilteredAssignments(filteredAssignments);
+
+});
+
+
+function displayFilteredAssignments(assignments) {
+
+    const assignmentsList = document.getElementById("assignmentsList");
+
+    assignmentsList.innerHTML = "";
+
+    if (assignments.length === 0) {
+        assignmentsList.innerHTML = "<p>No matching assignments found.</p>";
+        return;
+    }
+
+    assignments.forEach(function(assignment) {
+
+        assignmentsList.innerHTML += `
+            <div class="assignment-card">
+
+                <h3>${assignment.title}</h3>
+
+                <p><strong>Subject:</strong> ${assignment.subject}</p>
+
+                <p><strong>Description:</strong> ${assignment.description}</p>
+
+                <p><strong>Due Date:</strong> ${assignment.dueDate}</p>
+
+                <p>
+                    <strong>Status:</strong>
+                    <span class="${assignment.status === 'Completed' ? 'status-completed' : 'status-pending'}">
+                        ${assignment.status}
+                    </span>
+                </p>
+
+                <p><strong>PDF:</strong> ${assignment.pdfName || "No PDF attached"}</p>
+
+                <button onclick="editAssignment(${assignment.id})">Edit</button>
+
+                <button onclick="deleteAssignment(${assignment.id})">Delete</button>
+
+            </div>
+        `;
+
+    });
+}
+
+// My Assignments Add Button
+
+const myAssignmentsAddBtn = document.getElementById("myAssignmentsAddBtn");
+
+myAssignmentsAddBtn.addEventListener("click", function() {
+
+    showPage(addAssignmentSection);
+
+    addAssignmentLink.classList.add("active");
+
+    editingId = null;
+
+    assignmentForm.reset();
+
+});
+
+// Search All Assignments
+
+const searchAllAssignments = document.getElementById("searchAllAssignments");
+
+searchAllAssignments.addEventListener("input", function() {
+
+    let searchValue = searchAllAssignments.value.toLowerCase();
+
+    let assignments = JSON.parse(localStorage.getItem("assignments")) || [];
+
+    let filteredAssignments = assignments.filter(function(assignment) {
+
+        return assignment.title.toLowerCase().includes(searchValue) ||
+               assignment.subject.toLowerCase().includes(searchValue);
+
+    });
+
+    const allAssignmentsList = document.getElementById("allAssignmentsList");
+
+    allAssignmentsList.innerHTML = "";
+
+    if (filteredAssignments.length === 0) {
+
+        allAssignmentsList.innerHTML = `
+            <tr>
+                <td colspan="4">No matching assignments found.</td>
+            </tr>
+        `;
+
+        return;
+    }
+
+    filteredAssignments.forEach(function(assignment) {
+
+        allAssignmentsList.innerHTML += `
+            <tr>
+                <td>${assignment.title}</td>
+                <td>${assignment.subject}</td>
+                <td>${assignment.dueDate}</td>
+                <td>${assignment.status}</td>
+            </tr>
+        `;
+
+    });
+
+});

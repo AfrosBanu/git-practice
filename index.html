@@ -142,19 +142,19 @@
                 View All →
             </button>
         </div>
-
+          
         <table>
             <thead>
                 <tr>
-                    <th>Assignment</th>
-                    <th>Subject</th>
-                    <th>Due Date</th>
-                    <th>Status</th>
+                     <th>Assignment</th>
+                     <th>Subject</th>
+                     <th>Due Date</th>
+                     <th>Status</th>
                 </tr>
             </thead>
 
-            <tbody id="dashboardAssignments"></tbody>
-        </table>
+           <tbody id="dashboardAssignments"></tbody>
+       </table>
 
     </section>
 
@@ -209,21 +209,42 @@
 
 </section>
 
-       <!-- Assignments Page -->
-         <section id="myAssignmentsPage" class="hidden">
+       <!-- My Assignments Page -->
+<section id="myAssignmentsPage" class="hidden">
 
-              <header>
-                 <h1>My Assignments</h1>
-                 <p>View all your assignments here.</p>
-              </header>
+    <!-- Page Header -->
+    <div class="page-header">
 
-            <section class="assignments-section">
-          
-              <div id="assignmentsList"></div>
+        <div>
+            <h1>My Assignments</h1>
+            <p>View and manage all your assignments here.</p>
+        </div>
 
-             </section>
+        <button type="button" class="add-new-btn" id="myAssignmentsAddBtn">
+            + Add Assignment
+        </button>
 
-        </section>
+    </div>
+
+    <!-- Assignment Search -->
+    <div class="assignment-toolbar">
+
+        <input
+            type="text"
+            id="searchAssignments"
+            placeholder="Search assignments..."
+        >
+
+    </div>
+
+    <!-- Assignment Cards -->
+    <section class="assignments-section">
+
+        <div id="assignmentsList"></div>
+
+    </section>
+
+</section>
 
       <!-- All Assignments Page -->
      <section id="allAssignmentsPage" class="hidden">
@@ -234,12 +255,23 @@
 
        <section class="assignments-section">
 
+        <!-- Search Assignments -->
+
+        <div class="assignment-toolbar">
+
+             <input
+                 type="text"
+                 id="searchAllAssignments"
+                 placeholder="Search by assignment or subject..." > 
+       </div>
+
          <table>
              <tr>
                  <th>Assignment</th>
                  <th>Subject</th>
                   <th>Due Date</th>
                  <th>Status</th>
+                 <th>Action</th>
              </tr>
 
             <tbody id="allAssignmentsList"></tbody>
