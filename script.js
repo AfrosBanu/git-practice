@@ -318,6 +318,7 @@ notificationBtn.addEventListener("click", function(event) {
 
     notificationDropdown.classList.toggle("show");
 
+    displayNotification();
 });
 
 // Close Notification Dropdown
@@ -331,3 +332,56 @@ document.addEventListener("click", function(event) {
     }
 
 });
+
+// Display Notifications
+
+function displayNotifications() {
+
+    let assignments = JSON.parse(localStorage.getItem("assignments")) || [];
+
+    const notificationList = document.getElementById("notificationList");
+    const notificationCount = document.getElementById("notificationCount");
+
+    let today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    let notifications = [];
+
+    assignments.forEach(function(assignment) {
+
+        if (assignment.status === "Completed") {
+            return;
+        }
+
+        let dueDate = new Date(assignment.dueDate + "T00:00:00");
+        let difference = Math.round((dueDate - today) / (1000 * 60 * 60 * 24));
+
+        if (difference === 0) {
+            notifications.push(assignment.title + " is due today.");
+        }
+
+        else if (difference === 1) {
+            notifications.push(assignment.title + " is due tomorrow.");
+        }
+
+        else if (difference < 0) {
+            notifications.push(assignment.title + " is overdue.");
+        }
+
+    });
+
+    notificationCount.textContent = notifications.length;
+
+    if (notifications.length === 0) {
+        notificationList.innerHTML = "<p>No notifications available.</p>";
+        return;
+    }
+
+    notificationList.innerHTML = "";
+
+    notifications.forEach(function(message) {
+        notificationList.innerHTML += `
+            <p>${message}</p>
+        `;
+    });
+}
