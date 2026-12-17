@@ -25,7 +25,7 @@ function showPage(page) {
     addAssignmentSection.classList.add("hidden");
 
     document.getElementById("submitAssignmentPage").classList.add("hidden")
-     document.getElementById("viewSubmissionPage").classList.add("hidden")
+     document.getElementById("viewSubmissionsPage").classList.add("hidden")
 
     dashboardLink.classList.remove("active");
     assignmentsLink.classList.remove("active");
@@ -44,6 +44,8 @@ submitAssignmentLink.addEventListener("click", function(event) {
 
     showPage(document.getElementById("submitAssignmentPage"));
     submitAssignmentLink.classList.add("active");
+    
+    loadSubmissionAssignments();
 
 });
 
@@ -116,6 +118,85 @@ dashboardViewAll.addEventListener("click", function() {
     allAssignmentsLink.classList.add("active");
 
     displayAllAssignments();
+
+});
+
+// Load Assignments for Student Submission
+
+function loadSubmissionAssignments() {
+
+    let assignments = JSON.parse(localStorage.getItem("assignments")) || [];
+
+    const selectAssignment = document.getElementById("selectAssignment");
+
+    selectAssignment.innerHTML = '<option value="">Select Assignment</option>';
+
+    assignments.forEach(function(assignment) {
+
+        selectAssignment.innerHTML += `
+            <option value="${assignment.id}">
+                ${assignment.title}
+            </option>
+        `;
+
+    });
+
+}
+
+// Submit Student Assignment
+
+const submissionForm = document.getElementById("submissionForm");
+
+submissionForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const studentName = document.getElementById("studentName").value;
+    const assignmentId = document.getElementById("selectAssignment").value;
+    const submissionFile = document.getElementById("submissionFile").files[0];
+
+    if (!submissionFile || submissionFile.type !== "application/pdf") {
+        alert("Please select a PDF file.");
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function() {
+
+        let submissions = JSON.parse(localStorage.getItem("submissions")) || [];
+
+        const assignment = JSON.parse(localStorage.getItem("assignments")) || [];
+
+        const selectedAssignment = assignment.find(function(item) {
+            return item.id == assignmentId;
+        });
+
+        if (!selectedAssignment) {
+            alert("Please select a valid assignment.");
+            return;
+        }
+
+        const submission = {
+            id: Date.now(),
+            studentName: studentName,
+            assignmentTitle: selectedAssignment.title,
+            fileName: submissionFile.name,
+            fileData: reader.result,
+            submittedAt: new Date().toLocaleString()
+        };
+
+        submissions.push(submission);
+
+        localStorage.setItem("submissions", JSON.stringify(submissions));
+
+        alert("Assignment submitted successfully!");
+
+        submissionForm.reset();
+
+    };
+
+    reader.readAsDataURL(submissionFile);
 
 });
 
