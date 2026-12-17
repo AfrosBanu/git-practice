@@ -4,6 +4,9 @@ const dashboardLink = document.getElementById("dashboardLink");
 const assignmentsLink = document.getElementById("assignmentsLink");
 const addAssignmentLink = document.getElementById("addAssignmentLink");
 
+const submitAssignmentLink = document.getElementById("submitAssignmentLink");
+const viewSubmissionsLink = document.getElementById("viewSubmissionsLink");
+
 const myAssignmentsLink = document.getElementById("myAssignmentsLink");
 const allAssignmentsLink = document.getElementById("allAssignmentsLink");
 
@@ -21,6 +24,9 @@ function showPage(page) {
     allAssignmentsPage.classList.add("hidden");
     addAssignmentSection.classList.add("hidden");
 
+    document.getElementById("submitAssignmentPage").classList.add("hidden")
+     document.getElementById("viewSubmissionPage").classList.add("hidden")
+
     dashboardLink.classList.remove("active");
     assignmentsLink.classList.remove("active");
     addAssignmentLink.classList.remove("active");
@@ -30,6 +36,26 @@ function showPage(page) {
 
     page.classList.remove("hidden");
 }
+
+// Submit Assignment Navigation
+
+submitAssignmentLink.addEventListener("click", function(event) {
+    event.preventDefault();
+
+    showPage(document.getElementById("submitAssignmentPage"));
+    submitAssignmentLink.classList.add("active");
+
+});
+
+// View Submissions Navigation
+
+viewSubmissionsLink.addEventListener("click", function(event) {
+    event.preventDefault();
+
+    showPage(document.getElementById("viewSubmissionsPage"));
+    viewSubmissionsLink.classList.add("active");
+
+});
 
 //Dashboard Navigation
 
@@ -708,4 +734,9 @@ document.getElementById("logoutBtn").addEventListener("click", function() {
 if (userRole === "student") {
     document.getElementById("addAssignmentLink").style.display = "none";
     document.getElementById("myAssignmentsAddBtn").style.display = "none";
+    viewSubmissionsLink.style.display = "none";
+}
+
+if (userRole === "teacher") {
+    submitAssignmentLink.style.display = "none";
 }

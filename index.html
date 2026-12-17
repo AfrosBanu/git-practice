@@ -38,6 +38,14 @@
             <a href="#" id="addAssignmentLink">
                   <span>➕</span> Add Assignment
             </a>
+
+            <a href="#" id="submitAssignmentLink">
+                 <span>📤</span> Submit Assignment
+            </a>
+
+            <a href="#" id="viewSubmissionsLink">
+                 <span>📥</span> View Submissions
+            </a>
              
             <hr class="sidebar-divider">
 
@@ -312,6 +320,43 @@
              <button type="submit">Save Assignment</button>
 
             </form>
+
+        </section>
+
+        <!-- Submit Assignment Page -->
+
+        <section id="submitAssignmentPage" class="add-assignment-section hidden">
+
+               <h2>Submit Assignment</h2>
+     
+              <form id="submissionForm">
+ 
+                  <label>Student Name</label>
+                 <input type="text" id="studentName" placeholder="Enter your name" required>
+ 
+                <label>Select Assignment</label>
+                <select id="selectAssignment" required>
+                     <option value="">Select Assignment</option>
+                </select>
+
+               <label>Upload Completed Assignment (PDF)</label>
+               <input type="file" id="submissionFile" accept=".pdf,application/pdf" required>
+
+              <button type="submit">Submit Assignment</button>
+
+              </form>
+
+        </section>
+
+        <!-- View Submissions Page -->
+
+        <section id="viewSubmissionsPage" class="hidden">
+ 
+           <h2>Student Submissions</h2>
+      
+           <div id="submissionsList">
+                 <p>No submissions received yet.</p>
+           </div>
 
         </section>
 
