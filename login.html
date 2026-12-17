@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login - Assignment Management and Submission System</title>
+
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+    <div class="login-container">
+
+        <div class="login-header">
+            <h1>Assignment Management</h1>
+            <p>Assignment Management and Submission System</p>
+        </div>
+
+        <div class="login-options">
+
+            <!-- Teacher Login -->
+
+            <div class="login-card">
+                <div class="login-icon">👨‍🏫</div>
+
+                <h2>Teacher Login</h2>
+
+                <p>Login to manage assignments and view student submissions.</p>
+
+                <form id="teacherLoginForm">
+
+                    <label>Username</label>
+                    <input type="text" id="teacherUsername"
+                           placeholder="Enter username" required>
+
+                    <label>Password</label>
+                    <input type="password" id="teacherPassword"
+                           placeholder="Enter password" required>
+
+                    <button type="submit">Teacher Login</button>
+
+                </form>
+            </div>
+
+
+            <!-- Student Login -->
+
+            <div class="login-card">
+                <div class="login-icon">🎓</div>
+
+                <h2>Student Login</h2>
+
+                <p>Login to view and submit your assignments.</p>
+
+                <form id="studentLoginForm">
+
+                    <label>Username</label>
+                    <input type="text" id="studentUsername"
+                           placeholder="Enter username" required>
+
+                    <label>Password</label>
+                    <input type="password" id="studentPassword"
+                           placeholder="Enter password" required>
+
+                    <button type="submit">Student Login</button>
+
+                </form>
+            </div>
+
+        </div>
+
+        <p id="loginMessage"></p>
+
+    </div>
+
+    <script src="login.js"></script>
+
+</body>
+</html>
