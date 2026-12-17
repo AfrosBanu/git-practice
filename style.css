@@ -776,3 +776,18 @@ td {
 #allAssignmentsPage tr:last-child td {
     border-bottom: none;
 }
+
+#logoutBtn {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 9px 18px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#logoutBtn:hover {
+    background-color: #b02a37;
+}

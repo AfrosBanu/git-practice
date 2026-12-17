@@ -684,3 +684,28 @@ searchAllAssignments.addEventListener("input", function() {
     });
 
 });
+
+// User Role Access
+
+let userRole = localStorage.getItem("userRole");
+
+if (!userRole) {
+    window.location.href = "login.html";
+}
+
+// Logout
+
+document.getElementById("logoutBtn").addEventListener("click", function() {
+
+    localStorage.removeItem("userRole");
+
+    window.location.href = "login.html";
+
+});
+
+// Hide Add Assignment for Students
+
+if (userRole === "student") {
+    document.getElementById("addAssignmentLink").style.display = "none";
+    document.getElementById("myAssignmentsAddBtn").style.display = "none";
+}
