@@ -6,6 +6,7 @@ const addAssignmentLink = document.getElementById("addAssignmentLink");
 
 const submitAssignmentLink = document.getElementById("submitAssignmentLink");
 const viewSubmissionsLink = document.getElementById("viewSubmissionsLink");
+const mySubmissionsLink = document.getElementById("mySubmissionsLink");
 
 const myAssignmentsLink = document.getElementById("myAssignmentsLink");
 const allAssignmentsLink = document.getElementById("allAssignmentsLink");
@@ -25,7 +26,8 @@ function showPage(page) {
     addAssignmentSection.classList.add("hidden");
 
     document.getElementById("submitAssignmentPage").classList.add("hidden")
-     document.getElementById("viewSubmissionsPage").classList.add("hidden")
+    document.getElementById("viewSubmissionsPage").classList.add("hidden")
+    document.getElementById("mySubmissionsPage").classList.add("hidden");
 
     dashboardLink.classList.remove("active");
     assignmentsLink.classList.remove("active");
@@ -59,6 +61,17 @@ viewSubmissionsLink.addEventListener("click", function(event) {
 
     displaySubmissions();
 
+});
+
+// My Submissions Navigation
+
+mySubmissionsLink.addEventListener("click", function(event) {
+    event.preventDefault();
+
+    showPage(document.getElementById("mySubmissionsPage"));
+    mySubmissionsLink.classList.add("active");
+
+    displayMySubmissions();
 });
 
 //Dashboard Navigation
@@ -173,9 +186,50 @@ function displaySubmissions() {
 
                 <p><strong>Submitted At:</strong> ${submission.submittedAt}</p>
 
+                <p><strong>Status:</strong><span class="status-completed">Submitted</span></p>
+
                 <button type="button" onclick="viewSubmittedPDF(${submission.id})">
                     View PDF
                 </button>
+
+            </div>
+        `;
+
+    });
+}
+
+// Display My Submissions
+
+function displayMySubmissions() {
+
+    let submissions = JSON.parse(localStorage.getItem("submissions")) || [];
+
+    const mySubmissionsList = document.getElementById("mySubmissionsList");
+
+    mySubmissionsList.innerHTML = "";
+
+    if (submissions.length === 0) {
+        mySubmissionsList.innerHTML = "<p>No submissions available.</p>";
+        return;
+    }
+
+    submissions.forEach(function(submission) {
+
+        mySubmissionsList.innerHTML += `
+            <div class="assignment-card">
+
+                <h3>${submission.assignmentTitle}</h3>
+
+                <p><strong>Student Name:</strong> ${submission.studentName}</p>
+
+                <p><strong>PDF:</strong> ${submission.fileName}</p>
+
+                <p><strong>Submitted At:</strong> ${submission.submittedAt}</p>
+
+                <p>
+                    <strong>Status:</strong>
+                    <span class="status-completed">Submitted</span>
+                </p>
 
             </div>
         `;
@@ -245,6 +299,7 @@ submissionForm.addEventListener("submit", function(event) {
         const submission = {
             id: Date.now(),
             studentName: studentName,
+            studentUsername: localStorage.getItem("studentUsername");
             assignmentTitle: selectedAssignment.title,
             fileName: submissionFile.name,
             fileData: reader.result,
@@ -885,4 +940,5 @@ if (userRole === "student") {
 
 if (userRole === "teacher") {
     submitAssignmentLink.style.display = "none";
+    mySubmissionsLink.style.display = "none"
 }

@@ -818,3 +818,213 @@ td {
     display: none;
 }
 
+/* Center Both Assignment Forms */
+
+#addAssignmentSection h2,
+#submitAssignmentPage h2 {
+    text-align: center;
+}
+
+#assignmentForm,
+#submissionForm {
+    max-width: 600px;
+    margin: 25px auto;
+}
+
+/* View Submissions Page */
+
+#viewSubmissionsPage {
+    width: 100%;
+    max-width: 900px;
+    margin: 30px auto;
+    box-sizing: border-box;
+}
+
+#viewSubmissionsPage h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* Submission Cards */
+
+#submissionsList {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+#submissionsList .assignment-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+#submissionsList .assignment-card h3 {
+    color: #2563eb;
+    margin-bottom: 15px;
+}
+
+#submissionsList .assignment-card p {
+    margin: 12px 0;
+}
+
+#submissionsList button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+#submissionsList button:hover {
+    background: #1d4ed8;
+}
+
+#submissionsList .assignment-card {
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #dbeafe;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
+    transition: 0.3s;
+}
+
+#submissionsList .assignment-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.15);
+}
+
+#submissionsList .assignment-card h3 {
+    font-size: 20px;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 12px;
+}
+
+/* Submit Assignment Form Design */
+
+#submitAssignmentPage {
+    max-width: 750px;
+    margin: 30px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
+}
+
+#submitAssignmentPage h2 {
+    text-align: center;
+    color: #2563eb;
+    margin-bottom: 30px;
+}
+
+#submissionForm {
+    max-width: 550px;
+    margin: auto;
+}
+
+#submissionForm label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #374151;
+}
+
+#submissionForm input,
+#submissionForm select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+#submissionForm input:focus,
+#submissionForm select:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+#submissionForm button {
+    width: 100%;
+    padding: 13px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#submissionForm button:hover {
+    background: #1d4ed8;
+}
+
+/* Add Assignment Form Design */
+
+#addAssignmentSection {
+    max-width: 750px;
+    margin: 30px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
+}
+
+#addAssignmentSection h2 {
+    text-align: center;
+    color: #2563eb;
+    margin-bottom: 30px;
+}
+
+#assignmentForm {
+    max-width: 550px;
+    margin: auto;
+}
+
+#assignmentForm label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #374151;
+}
+
+#assignmentForm input,
+#assignmentForm textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+#assignmentForm input:focus,
+#assignmentForm textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+#assignmentForm button {
+    width: 100%;
+    padding: 13px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#assignmentForm button:hover {
+    background: #1d4ed8;
+}
