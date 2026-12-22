@@ -791,3 +791,30 @@ td {
 #logoutBtn:hover {
     background-color: #b02a37;
 }
+
+/* Assignment Action Buttons */
+
+.assignment-card button,
+#allAssignmentsList button {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.assignment-card button:hover,
+#allAssignmentsList button:hover {
+    background-color: #1d4ed8;
+}
+
+/* Hide Add Assignment Button in My Assignments */
+
+#myAssignmentsAddBtn {
+    display: none;
+}
+
