@@ -57,6 +57,8 @@ viewSubmissionsLink.addEventListener("click", function(event) {
     showPage(document.getElementById("viewSubmissionsPage"));
     viewSubmissionsLink.classList.add("active");
 
+    displaySubmissions();
+
 });
 
 //Dashboard Navigation
@@ -140,6 +142,69 @@ function loadSubmissionAssignments() {
         `;
 
     });
+
+}
+
+// Display Student Submissions
+
+function displaySubmissions() {
+
+    let submissions = JSON.parse(localStorage.getItem("submissions")) || [];
+
+    const submissionsList = document.getElementById("submissionsList");
+
+    submissionsList.innerHTML = "";
+
+    if (submissions.length === 0) {
+        submissionsList.innerHTML = "<p>No submissions received yet.</p>";
+        return;
+    }
+
+    submissions.forEach(function(submission) {
+
+        submissionsList.innerHTML += `
+            <div class="assignment-card">
+
+                <h3>${submission.assignmentTitle}</h3>
+
+                <p><strong>Student Name:</strong> ${submission.studentName}</p>
+
+                <p><strong>PDF:</strong> ${submission.fileName}</p>
+
+                <p><strong>Submitted At:</strong> ${submission.submittedAt}</p>
+
+                <button type="button" onclick="viewSubmittedPDF(${submission.id})">
+                    View PDF
+                </button>
+
+            </div>
+        `;
+
+    });
+}
+
+// View Submitted PDF
+
+function viewSubmittedPDF(id) {
+
+    let submissions = JSON.parse(localStorage.getItem("submissions")) || [];
+
+    let submission = submissions.find(function(item) {
+        return item.id === id;
+    });
+
+    if (submission) {
+        let pdfWindow = window.open();
+
+        pdfWindow.document.write(`
+            <iframe
+                src="${submission.fileData}"
+                width="100%"
+                height="100%"
+                style="border:none;">
+            </iframe>
+        `);
+    }
 
 }
 
