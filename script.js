@@ -204,6 +204,12 @@ function displayMySubmissions() {
 
     let submissions = JSON.parse(localStorage.getItem("submissions")) || [];
 
+    let currentUsername = localStorage.getItem("studentUsername");
+
+    submissions = submissions.filter(function(submission) {
+        return submission.studentUsername === currentUsername;
+    })
+
     const mySubmissionsList = document.getElementById("mySubmissionsList");
 
     mySubmissionsList.innerHTML = "";
@@ -244,7 +250,7 @@ function viewSubmittedPDF(id) {
     let submissions = JSON.parse(localStorage.getItem("submissions")) || [];
 
     let submission = submissions.find(function(item) {
-        return item.id === id;
+        return item.id == id;
     });
 
     if (submission) {
@@ -299,7 +305,7 @@ submissionForm.addEventListener("submit", function(event) {
         const submission = {
             id: Date.now(),
             studentName: studentName,
-            studentUsername: localStorage.getItem("studentUsername");
+            studentUsername: localStorage.getItem("studentUsername"),
             assignmentTitle: selectedAssignment.title,
             fileName: submissionFile.name,
             fileData: reader.result,
