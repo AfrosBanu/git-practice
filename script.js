@@ -998,6 +998,49 @@ function displayNotificationsPage() {
 }
 
 
+// Load Profile and Saved Settings
+
+function loadSettings() {
+
+    const username = localStorage.getItem("currentUsername") || "";
+    const name = localStorage.getItem("currentName") || "";
+    const role = localStorage.getItem("userRole") || "";
+
+    const savedSettings = JSON.parse(localStorage.getItem("userSettings")) || {};
+
+    document.getElementById("settingsUsername").value =
+        savedSettings.username || username;
+
+    document.getElementById("settingsName").value =
+        savedSettings.name || name;
+
+    document.getElementById("settingsRole").value =
+        role.charAt(0).toUpperCase() + role.slice(1);
+
+    document.getElementById("enableNotifications").checked =
+        savedSettings.notifications !== undefined ? savedSettings.notifications : true;
+
+    document.getElementById("enableReminders").checked =
+        savedSettings.reminders !== undefined ? savedSettings.reminders : true;
+
+}
+
+
+// Settings Navigation
+
+settingsLink.addEventListener("click", function(event) {
+
+    event.preventDefault();
+
+    showPage(document.getElementById("settingsPage"));
+
+    settingsLink.classList.add("active");
+
+    loadSettings();
+
+});
+
+
 // Save Settings
 
 const saveSettingsBtn = document.getElementById("saveSettingsBtn");
