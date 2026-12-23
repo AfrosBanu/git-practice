@@ -1028,3 +1028,27 @@ td {
 #assignmentForm button:hover {
     background: #1d4ed8;
 }
+
+
+/* Notifications Page */
+
+#notificationsPage {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 10px;
+    min-height: 400px;
+}
+
+#notificationsPage h2 {
+    color: #1e3a5f;
+    margin-bottom: 25px;
+}
+
+#notificationsPageList p {
+    background: #f4f7fb;
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    border-left: 4px solid #4a90e2;
+    color: #333;
+}

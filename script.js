@@ -3,6 +3,8 @@ let editingId = null;
 const dashboardLink = document.getElementById("dashboardLink");
 const assignmentsLink = document.getElementById("assignmentsLink");
 const addAssignmentLink = document.getElementById("addAssignmentLink");
+const notificationsLink = document.getElementById("notificationsLink");
+const settingsLink = document.getElementById("settingsLink");
 
 const submitAssignmentLink = document.getElementById("submitAssignmentLink");
 const viewSubmissionsLink = document.getElementById("viewSubmissionsLink");
@@ -28,6 +30,8 @@ function showPage(page) {
     document.getElementById("submitAssignmentPage").classList.add("hidden")
     document.getElementById("viewSubmissionsPage").classList.add("hidden")
     document.getElementById("mySubmissionsPage").classList.add("hidden");
+    document.getElementById("notificationsPage").classList.add("hidden");
+    document.getElementById("settingsPage").classList.add("hidden");
 
     dashboardLink.classList.remove("active");
     assignmentsLink.classList.remove("active");
@@ -38,6 +42,33 @@ function showPage(page) {
 
     page.classList.remove("hidden");
 }
+
+
+// Notifications Navigation
+
+notificationsLink.addEventListener("click", function(event) {
+
+    event.preventDefault();
+
+    showPage(document.getElementById("notificationsPage"));
+
+    notificationsLink.classList.add("active");
+
+    displayNotificationsPage();
+
+});
+
+// Settings Navigation
+
+settingsLink.addEventListener("click", function(event) {
+
+    event.preventDefault();
+
+    showPage(document.getElementById("settingsPage"));
+
+    settingsLink.classList.add("active");
+
+});
 
 // Submit Assignment Navigation
 
@@ -272,9 +303,13 @@ function viewSubmittedPDF(id) {
 
 const submissionForm = document.getElementById("submissionForm");
 
+console.log("Submission form connected");
+
 submissionForm.addEventListener("submit", function(event) {
 
     event.preventDefault();
+
+    console.log("Submit button clicked")
 
     const studentName = document.getElementById("studentName").value;
     const assignmentId = document.getElementById("selectAssignment").value;
@@ -947,4 +982,18 @@ if (userRole === "student") {
 if (userRole === "teacher") {
     submitAssignmentLink.style.display = "none";
     mySubmissionsLink.style.display = "none"
+}
+
+// Display Notifications Page
+
+function displayNotificationsPage() {
+
+    displayNotifications();
+
+    const notificationList = document.getElementById("notificationsPageList");
+
+    const notificationDropdownList = document.getElementById("notificationList");
+
+    notificationList.innerHTML = notificationDropdownList.innerHTML;
+
 }
