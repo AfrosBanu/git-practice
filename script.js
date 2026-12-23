@@ -5,6 +5,7 @@ const assignmentsLink = document.getElementById("assignmentsLink");
 const addAssignmentLink = document.getElementById("addAssignmentLink");
 const notificationsLink = document.getElementById("notificationsLink");
 const settingsLink = document.getElementById("settingsLink");
+const aboutLink = document.getElementById("aboutLink");
 
 const submitAssignmentLink = document.getElementById("submitAssignmentLink");
 const viewSubmissionsLink = document.getElementById("viewSubmissionsLink");
@@ -32,6 +33,7 @@ function showPage(page) {
     document.getElementById("mySubmissionsPage").classList.add("hidden");
     document.getElementById("notificationsPage").classList.add("hidden");
     document.getElementById("settingsPage").classList.add("hidden");
+    document.getElementById("aboutPage").classList.add("hidden");
 
     dashboardLink.classList.remove("active");
     assignmentsLink.classList.remove("active");
@@ -69,6 +71,20 @@ settingsLink.addEventListener("click", function(event) {
     settingsLink.classList.add("active");
 
 });
+
+// About Navigation
+
+aboutLink.addEventListener("click", function(event) {
+
+    event.preventDefault();
+
+    showPage(document.getElementById("aboutPage"));
+
+    aboutLink.classList.add("active");
+
+});
+
+
 
 // Submit Assignment Navigation
 
