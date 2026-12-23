@@ -608,7 +608,14 @@ function displayDueDateReminders() {
 
     let assignments = JSON.parse(localStorage.getItem("assignments")) || [];
 
+    let settings = JSON.parse(localStorage.getItem("userSettings")) || {};
+
     const reminders = document.getElementById("dueDateReminders");
+
+    if (settings.reminders === false) {
+        reminders.innerHTML = "<p>Due Date Reminders are disabled in Settings.</p>";
+        return;
+    }
 
     let today = new Date();
     today.setHours(0, 0, 0, 0);
@@ -652,6 +659,7 @@ function displayDueDateReminders() {
     } else {
         reminders.innerHTML = upcomingReminders.join("");
     }
+
 }
 
 // Assignment Statistics
@@ -778,13 +786,22 @@ function displayNotifications() {
 
     let assignments = JSON.parse(localStorage.getItem("assignments")) || [];
 
+    let settings = JSON.parse(localStorage.getItem("userSettings")) || {};
+
     const notificationList = document.getElementById("notificationList");
     const notificationCount = document.getElementById("notificationCount");
 
+    let notifications = [];
+
+    if (settings.notifications === false || settings.reminders === false) {
+
+        notificationCount.textContent = 0;
+        notificationList.innerHTML = "<p>Notifications are disabled in Settings.</p>";
+        return;
+    }
+
     let today = new Date();
     today.setHours(0, 0, 0, 0);
-
-    let notifications = [];
 
     assignments.forEach(function(assignment) {
 
@@ -793,16 +810,17 @@ function displayNotifications() {
         }
 
         let dueDate = new Date(assignment.dueDate + "T00:00:00");
-        let difference = Math.round((dueDate - today) / (1000 * 60 * 60 * 24));
+
+        let difference = Math.round(
+            (dueDate - today) / (1000 * 60 * 60 * 24)
+        );
 
         if (difference === 0) {
             notifications.push(assignment.title + " is due today.");
         }
-
         else if (difference === 1) {
             notifications.push(assignment.title + " is due tomorrow.");
         }
-
         else if (difference < 0) {
             notifications.push(assignment.title + " is overdue.");
         }
@@ -819,10 +837,9 @@ function displayNotifications() {
     notificationList.innerHTML = "";
 
     notifications.forEach(function(message) {
-        notificationList.innerHTML += `
-            <p>${message}</p>
-        `;
+        notificationList.innerHTML += `<p>${message}</p>`;
     });
+
 }
 
 // Search Assignments
