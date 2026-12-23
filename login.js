@@ -10,6 +10,8 @@ document.getElementById("teacherLoginForm").addEventListener("submit", function(
     if (username === "teacher" && password === "12345") {
 
         localStorage.setItem("userRole", "teacher");
+        localStorage.setItem("currentUsername", username);
+        localStorage.setItem("currentName", "Teacher");
 
         window.location.href = "index.html";
 
@@ -35,7 +37,9 @@ document.getElementById("studentLoginForm").addEventListener("submit", function(
     if (username === "student" && password === "12345") {
 
         localStorage.setItem("userRole", "student");
-        localStorage.setItem("studentUsername", username)
+        localStorage.setItem("studentUsername", username);
+        localStorage.setItem("currentUsername", username);
+        localStorage.setItem("currentName", "Student");
 
         window.location.href = "index.html";
 

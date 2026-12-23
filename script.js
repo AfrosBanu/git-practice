@@ -995,5 +995,31 @@ function displayNotificationsPage() {
     const notificationDropdownList = document.getElementById("notificationList");
 
     notificationList.innerHTML = notificationDropdownList.innerHTML;
-
 }
+
+
+// Save Settings
+
+const saveSettingsBtn = document.getElementById("saveSettingsBtn");
+
+saveSettingsBtn.addEventListener("click", function() {
+
+    const username = document.getElementById("settingsUsername").value;
+    const name = document.getElementById("settingsName").value;
+
+    const notifications = document.getElementById("enableNotifications").checked;
+    const reminders = document.getElementById("enableReminders").checked;
+
+    const settings = {
+        username: username,
+        name: name,
+        notifications: notifications,
+        reminders: reminders
+    };
+
+    localStorage.setItem("userSettings", JSON.stringify(settings));
+
+    document.getElementById("settingsMessage").textContent =
+        "Settings saved successfully!";
+
+});

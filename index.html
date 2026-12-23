@@ -368,7 +368,46 @@
 
         <section id="settingsPage" class="hidden">
 
+             
              <h2>Settings</h2>
+
+            <div class="settings-container">
+
+               <div class="settings-card">
+                     <h3>👤 Profile Settings</h3>
+
+                     <label>Username</label>
+                     <input type="text" id="settingsUsername" placeholder="Enter username">
+ 
+                      <label>Full Name</label>
+                      <input type="text" id="settingsName" placeholder="Enter your name">
+
+                      <label>User Role</label>
+                      <input type="text" id="settingsRole" readonly>
+               </div>
+
+               <div class="settings-card">
+                     <h3>🔔 Notification Preferences</h3>
+ 
+                       <label>
+                             <input type="checkbox" id="enableNotifications" checked>
+                                 Enable Notifications
+                       </label>
+
+                       <label>
+                              <input type="checkbox" id="enableReminders" checked>
+                                 Enable Due Date Reminders
+                       </label>
+                </div>
+
+                <button type="button" id="saveSettingsBtn">
+                     Save Settings
+               </button>
+
+               <p id="settingsMessage"></p>
+
+            </div>
+
 
         </section>
 

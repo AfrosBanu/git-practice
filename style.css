@@ -1052,3 +1052,80 @@ td {
     border-left: 4px solid #4a90e2;
     color: #333;
 }
+
+
+/* Settings Page */
+
+#settingsPage {
+    padding: 25px;
+}
+
+#settingsPage h2 {
+    color: #1e3a5f;
+    margin-bottom: 25px;
+    font-size: 26px;
+}
+
+.settings-container {
+    max-width: 750px;
+}
+
+.settings-card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e5eaf0;
+}
+
+.settings-card h3 {
+    color: #24476b;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e5eaf0;
+}
+
+.settings-card label {
+    display: block;
+    margin-bottom: 10px;
+    color: #444;
+    font-weight: 500;
+}
+
+.settings-card input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px solid #ccd6e0;
+    border-radius: 6px;
+    outline: none;
+}
+
+.settings-card input[type="text"]:focus {
+    border-color: #4a90e2;
+}
+
+.settings-card input[type="checkbox"] {
+    margin-right: 10px;
+    accent-color: #3478c5;
+}
+
+#saveSettingsBtn {
+    background: #3478c5;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+#saveSettingsBtn:hover {
+    background: #245d9c;
+}
+
+#settingsMessage {
+    color: green;
+    margin-top: 15px;
+}
